@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171923">
+<title>Pokémon Grail Researcher</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#11131b;color:#f4f4f7;font-family:Arial,sans-serif;padding:22px}
+main{max-width:650px;margin:auto}
+h1{font-size:27px;margin-bottom:5px}
+.sub{color:#aeb2c2;margin-top:0}
+.panel{background:#1d2030;border:1px solid #34384c;border-radius:15px;padding:18px;margin:18px 0}
+label{display:block;font-size:14px;color:#c8cada;margin:13px 0 6px}
+input,select{width:100%;padding:12px;border-radius:9px;border:1px solid #454a60;background:#11131b;color:white;font-size:16px}
+.score{margin:17px 0}
+.scoretop{display:flex;justify-content:space-between;gap:10px;font-weight:bold}
+.scoretop span:last-child{color:#b7a4ff}
+input[type=range]{padding:0;accent-color:#a78bfa;margin-top:10px}
+button{border:0;border-radius:10px;padding:13px 16px;font-size:15px;font-weight:bold;cursor:pointer;margin:6px 5px 4px 0}
+.primary{background:#a78bfa;color:#171321}
+.secondary{background:#34384c;color:white}
+.result{font-size:42px;font-weight:bold;margin:5px 0}
+.muted{color:#aeb2c2;font-size:13px}
+.status{font-weight:bold;margin-top:8px}
+.carditem{border-top:1px solid #414458;padding:12px 0}
+.carditem strong{display:block}
+.carditem button{padding:8px 11px;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>🎴 Pokémon Grail Researcher</h1>
+<p class="sub">Your personal English PSA 10 grail tracker</p>
+
+<section class="panel">
+<h2>Card details</h2>
+<label>Pokémon / card name</label>
+<input id="name" placeholder="e.g. Team Rocket's Mewtwo ex">
+<label>Card number and set</label>
+<input id="set" placeholder="e.g. 231/182 — Destined Rivals">
+<label>Card type</label>
+<select id="type">
+<option>Pokémon</option>
+<option>Trainer</option>
+</select>
+<label>Chase position (optional)</label>
+<input id="chase" placeholder="e.g. 1st, 4th, 5th">
+<button class="primary" onclick="makePrompt()">Generate research prompt</button>
+<button class="secondary" onclick="copyPrompt()">Copy prompt</button>
+<p class="muted">Copy the prompt into ChatGPT to research the card before entering your scores.</p>
+</section>
+
+<section class="panel">
+<h2>Score the card</h2>
+<div id="sliders"></div>
+<div class="result" id="total">0/100</div>
+<div class="status" id="verdict">Enter your scores</div>
+<p class="muted" id="rule"></p>
+<button class="primary" onclick="saveCard()">Save assessment</button>
+</section>
+
+<section class="panel">
+<h2>Your saved grails</h2>
+<div id="saved"><p class="muted">No saved cards yet.</p></div>
+</section>
+</main>
+
+<script>
+const categories=[
+ {name:"Pokémon popularity",max:25},
+ {name:"Market value",max:25},
+ {name:"Collector demand",max:20},
+ {name:"Artwork quality",max:20},
+ {name:"Rarity / significance",max:10}
+];
+const sliders=document.getElementById("sliders");
+
+categories.forEach((c,i)=>{
+ const div=document.createElement("div");
+ div.className="score";
+ div.innerHTML=`<div class="scoretop"><span>${c.name} (${c.max})</span><span id="v${i}">0</span></div>
+ <input type="range" min="0" max="${c.max}" value="0" id="s${i}">`;
+ sliders.appendChild(div);
+ document.getElementById("s"+i).addEventListener("input",update);
+});
+
+function scores(){return categories.map((c,i)=>Number(document.getElementById("s"+i).value))}
+function update(){
+ const s=scores(),total=s.reduce((a,b)=>a+b,0);
+ s.forEach((v,i)=>document.getElementById("v"+i).textContent=v);
+ document.getElementById("total").textContent=total+"/100";
+ let verdict="Does not currently qualify";
+ let rule="Below 70: normally exclude.";
+ if(total>=80){verdict="Strong grail candidate";rule="80–100: strong grail candidate."}
+ else if(total>=75 && s[3]>=12 && s[2]>=12){verdict="Potential grail";rule="75–79: qualifies with artwork and demand both at least 12."}
+ else if(total>=70 && s[3]>=18 && s[2]>=12){verdict="Exceptional artwork exception";rule="70–74: qualifies only with artwork at least 18 and demand at least 12."}
+ else if(total>=75){rule="Needs artwork and demand scores of at least 12 each."}
+ else if(total>=70){rule="Needs artwork at least 18 and demand at least 12 for the exception."}
+ document.getElementById("verdict").textContent=verdict;
+ document.getElementById("rule").textContent=rule;
+}
+function makePrompt(){
+ const name=document.getElementById("name").value.trim();
+ const set=document.getElementById("set").value.trim();
+ const type=document.getElementById("type").value;
+ const chase=document.getElementById("chase").value.trim();
+ const prompt=`Research this Pokémon card as a potential English PSA 10 grail:
+Card: ${name}
+Set / number: ${set}
+Type: ${type}
+Chase position: ${chase||"Not specified"}
+
+Use recent completed PSA 10 sales, not asking prices. Assess its 90-day median sale price, 6–12 month price trend, sales frequency, liquidity, collector demand, Pokémon or Trainer popularity, artwork, rarity and significance. Compare it with other cards in its set and explain its chase position.
+
+Score it out of 100 using:
+- Pokémon / character popularity: 25
+- Market value: 25
+- Collector demand: 20
+- Artwork quality: 20
+- Rarity / significance: 10
+
+For Trainers, assess character popularity instead of Pokémon popularity.
+Give a score and explanation for every category. Be cautious where sales data is limited. Do not invent prices or sales.
+
+Eligibility rules:
+80–100: Strong grail candidate.
+75–79: Potential grail, artwork and demand must each score at least 12.
+70–74: Artwork exception only, artwork at least 18 and demand at least 12.
+Below 70: Normally exclude.
+
+Chase position is guidance, not an automatic cutoff. Give a final verdict and distinguish whether it qualifies from whether it is worth buying at today's price.`;
+ window.currentPrompt=prompt;
+ alert("Research prompt ready. Tap Copy prompt.");
+}
+function copyPrompt(){
+ if(!window.currentPrompt){makePrompt();return}
+ navigator.clipboard.writeText(window.currentPrompt)
+ .then(()=>alert("Prompt copied! Paste it into ChatGPT."))
+ .catch(()=>alert(window.currentPrompt));
+}
+function saveCard(){
+ const name=document.getElementById("name").value.trim();
+ if(!name){alert("Please enter a card name.");return}
+ const s=scores(),total=s.reduce((a,b)=>a+b,0);
+ let verdict="Exclude";
+ if(total>=80)verdict="Strong candidate";
+ else if(total>=75&&s[3]>=12&&s[2]>=12)verdict="Potential grail";
+ else if(total>=70&&s[3]>=18&&s[2]>=12)verdict="Artwork exception";
+ const item={name,set:document.getElementById("set").value,type:document.getElementById("type").value,chase:document.getElementById("chase").value,s,total,verdict};
+ const list=JSON.parse(localStorage.getItem("grails")||"[]");
+ list.unshift(item);
+ localStorage.setItem("grails",JSON.stringify(list));
+ render();
+ alert("Assessment saved!");
+}
+function render(){
+ const list=JSON.parse(localStorage.getItem("grails")||"[]");
+ const el=document.getElementById("saved");
+ if(!list.length){el.innerHTML='<p class="muted">No saved cards yet.</p>';return}
+ el.innerHTML="";
+ list.forEach((c,i)=>{
+  const div=document.createElement("div");
+  div.className="carditem";
+  const title=document.createElement("strong");
+  title.textContent=c.name+" — "+c.total+"/100";
+  const detail=document.createElement("p");
+  detail.className="muted";
+  detail.textContent=(c.set||"Set not entered")+" · "+c.verdict;
+  const del=document.createElement("button");
+  del.className="secondary";
+  del.textContent="Delete";
+  del.onclick=()=>{const current=JSON.parse(localStorage.getItem("grails")||"[]");current.splice(i,1);localStorage.setItem("grails",JSON.stringify(current));render()};
+  div.append(title,detail,del);
+  el.appendChild(div);
+ });
+}
+update();
+render();
+</script>
+</body>
+</html>
