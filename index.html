@@ -7,664 +7,425 @@
 <title>Pokémon Grail Researcher</title>
 <style>
 :root {
-  --bg:#10131b; --panel:#1b2030; --panel2:#242b3d;
-  --text:#f3f5fa; --muted:#aab2c4; --accent:#f2bd4b;
-  --green:#65d69a; --red:#ff7777; --blue:#80b8ff;
-  --border:#343d52;
+ --bg:#10131b;--panel:#1b2030;--panel2:#242b3d;
+ --text:#f3f5fa;--muted:#aab2c4;--accent:#f2bd4b;
+ --green:#65d69a;--red:#ff7777;--border:#343d52;
 }
-* {box-sizing:border-box}
-body {
-  margin:0; background:var(--bg); color:var(--text);
-  font-family:Arial,Helvetica,sans-serif; line-height:1.5;
-}
-header {
-  padding:28px 18px 20px; text-align:center;
-  background:linear-gradient(135deg,#202b43,#151a29);
-  border-bottom:1px solid var(--border);
-}
-header h1 {margin:0 0 6px;font-size:27px}
-header p {margin:0;color:var(--muted)}
-main {max-width:1050px;margin:auto;padding:18px}
-nav {
-  display:flex;gap:8px;overflow-x:auto;padding:12px 0 18px;
-}
-nav button {
-  flex:0 0 auto;background:var(--panel);color:var(--text);
-  border:1px solid var(--border);border-radius:10px;
-  padding:11px 14px;font-weight:bold;cursor:pointer;
-}
-nav button.active {background:var(--accent);color:#171717;border-color:var(--accent)}
-.panel {
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:14px;padding:18px;margin-bottom:16px;
-}
-h2 {font-size:21px;margin:0 0 12px}
-h3 {font-size:16px;margin:18px 0 8px}
-p {margin:7px 0}
-.small {font-size:13px;color:var(--muted)}
-.muted {color:var(--muted)}
-label {display:block;font-weight:bold;font-size:13px;margin:13px 0 5px}
-input,select,textarea {
-  display:block;width:100%;padding:11px;border-radius:8px;
-  border:1px solid var(--border);background:#111725;color:var(--text);
-  font:inherit;
-}
-textarea {min-height:85px;resize:vertical}
-button.action {
-  border:0;border-radius:9px;padding:11px 15px;margin:8px 7px 0 0;
-  background:var(--accent);color:#171717;font-weight:bold;cursor:pointer;
-}
-button.secondary {background:var(--panel2);color:var(--text);border:1px solid var(--border)}
-button.danger {background:#713c48;color:white}
-button:disabled {opacity:.5}
-.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.score-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.score-card {background:#151b29;border:1px solid var(--border);padding:12px;border-radius:10px}
-.score-card label {margin-top:0}
-.score-card input {margin-top:6px}
-.score-card .small {margin-top:5px}
-.result {
-  background:#151b29;border:1px solid var(--border);border-radius:10px;
-  padding:14px;margin-top:14px;
-}
-.big-score {font-size:30px;font-weight:bold;color:var(--accent)}
-.good {color:var(--green);font-weight:bold}
-.bad {color:var(--red);font-weight:bold}
-.card-item {
-  background:#151b29;border:1px solid var(--border);
-  border-radius:10px;padding:14px;margin:10px 0;
-}
-.card-top {display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.pill {font-size:11px;padding:4px 8px;border-radius:20px;background:var(--panel2);color:var(--muted)}
-.hidden {display:none!important}
-hr {border:0;border-top:1px solid var(--border);margin:18px 0}
-footer {text-align:center;color:var(--muted);padding:25px;font-size:12px}
-@media(max-width:650px) {
-  .grid,.score-grid {grid-template-columns:1fr}
-  main {padding:12px}
-  .panel {padding:14px}
-  header h1 {font-size:23px}
-}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.5}
+header{padding:28px 18px 20px;text-align:center;background:linear-gradient(135deg,#202b43,#151a29);border-bottom:1px solid var(--border)}
+header h1{margin:0 0 6px;font-size:27px}
+header p{margin:0;color:var(--muted)}
+main{max-width:1000px;margin:auto;padding:18px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0 18px}
+nav button{flex:0 0 auto;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-weight:bold;cursor:pointer}
+nav button.active{background:var(--accent);color:#171717;border-color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:16px;margin:18px 0 8px}
+p{margin:7px 0}
+.small{font-size:13px;color:var(--muted)}
+.muted{color:var(--muted)}
+label{display:block;font-weight:bold;font-size:13px;margin:13px 0 5px}
+input,select,textarea{display:block;width:100%;padding:11px;border-radius:8px;border:1px solid var(--border);background:#111725;color:var(--text);font:inherit}
+textarea{min-height:85px;resize:vertical}
+button.action{border:0;border-radius:9px;padding:11px 15px;margin:8px 7px 0 0;background:var(--accent);color:#171717;font-weight:bold;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+button.danger{background:#713c48;color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.score-card{background:#151b29;border:1px solid var(--border);padding:12px;border-radius:10px}
+.score-card label{margin-top:0}
+.score-card .small{margin-top:5px}
+.result{background:#151b29;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:14px}
+.big-score{font-size:30px;font-weight:bold;color:var(--accent)}
+.good{color:var(--green);font-weight:bold}
+.bad{color:var(--red);font-weight:bold}
+.card-item{background:#151b29;border:1px solid var(--border);border-radius:10px;padding:14px;margin:10px 0}
+.card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:var(--panel2);color:var(--muted)}
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+@media(max-width:650px){.grid,.score-grid{grid-template-columns:1fr}main{padding:12px}.panel{padding:14px}header h1{font-size:23px}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Pokémon Grail Researcher</h1>
-  <p>Build a collection around cards worth owning.</p>
+<h1>Pokémon Grail Researcher</h1>
+<p>Build a collection around cards worth owning.</p>
 </header>
 
 <main>
 <nav id="tabs">
-  <button class="active" data-tab="english">English PSA 10</button>
-  <button data-tab="trainer">Trainer Cards</button>
-  <button data-tab="japanese">Japanese ACE 10</button>
-  <button data-tab="collection">My Collection</button>
-  <button data-tab="leaderboard">Leaderboard</button>
+<button class="active" data-tab="english">English PSA 10</button>
+<button data-tab="japanese">Japanese ACE 10</button>
+<button data-tab="collection">My Collection</button>
+<button data-tab="leaderboard">Leaderboard</button>
 </nav>
 
-<!-- ENGLISH POKEMON -->
 <section id="english" class="tab">
-  <div class="panel">
-    <h2>English Pokémon Grail Assessment</h2>
-    <p class="small">PSA 10 only. Score the card on its own merits. Chase position is guidance, not an automatic pass or fail.</p>
-    <div class="grid">
-      <div><label>Card name</label><input id="eName" placeholder="e.g. Aerodactyl V"></div>
-      <div><label>Card number</label><input id="eNumber" placeholder="e.g. 180/196"></div>
-      <div><label>Set</label><input id="eSet" placeholder="e.g. Lost Origin"></div>
-      <div><label>Card type / rarity</label><input id="eType" placeholder="e.g. Alternate Art"></div>
-      <div><label>Approximate chase position</label>
-        <select id="eChase">
-          <option value="">Not sure</option><option>1st</option><option>2nd</option>
-          <option>3rd</option><option>4th</option><option>5th</option>
-          <option>6th or lower</option>
-        </select>
-      </div>
-      <div><label>PSA 10 confirmed?</label>
-        <select id="eGrade"><option>Yes</option><option>No</option></select>
-      </div>
-    </div>
-  </div>
+<div class="panel">
+<h2>English Pokémon Grail Assessment</h2>
+<p class="small">PSA 10 only. The top three chase positions are the standard target. Cards ranked lower can still qualify through exceptional overall scores and artwork.</p>
+<div class="grid">
+<div><label>Card name</label><input id="eName" placeholder="e.g. Celebi V"></div>
+<div><label>Card number</label><input id="eNumber" placeholder="e.g. 245/264"></div>
+<div><label>Set</label><input id="eSet" placeholder="e.g. Fusion Strike"></div>
+<div><label>Card type / rarity</label><input id="eType" placeholder="e.g. Alternate Art"></div>
+<div>
+<label>Chase position</label>
+<select id="eChase">
+<option value="">Not researched</option>
+<option value="1">1st chase</option>
+<option value="2">2nd chase</option>
+<option value="3">3rd chase</option>
+<option value="4">4th chase</option>
+<option value="5">5th chase</option>
+<option value="6">6th or lower</option>
+</select>
+</div>
+<div>
+<label>PSA 10 confirmed?</label>
+<select id="eGrade"><option>Yes</option><option>No</option></select>
+</div>
+</div>
+</div>
 
-  <div class="panel">
-    <h2>Generate Research Prompt</h2>
-    <p class="small">Generate a prompt, then paste it into ChatGPT to research the card before deciding its scores.</p>
-    <button class="action" onclick="makePrompt('english')">Generate English Research Prompt</button>
-    <textarea id="ePrompt" placeholder="Your research prompt will appear here..."></textarea>
-    <button class="action secondary" onclick="copyText('ePrompt')">Copy Prompt</button>
-  </div>
+<div class="panel">
+<h2>Generate Research Prompt</h2>
+<p class="small">Ask ChatGPT to research the exact card, set chase ranking and market evidence before scoring it.</p>
+<button class="action" onclick="makePrompt()">Generate Research Prompt</button>
+<textarea id="ePrompt" placeholder="Your research prompt will appear here..."></textarea>
+<button class="action secondary" onclick="copyText('ePrompt')">Copy Prompt</button>
+</div>
 
-  <div class="panel">
-    <h2>Score the Card</h2>
-    <p class="small">Use recent completed PSA 10 sales rather than asking prices. Score each category from zero up to its maximum.</p>
-    <div class="score-grid">
-      <div class="score-card">
-        <label>Pokémon popularity / 25</label>
-        <input type="number" id="ePopularity" min="0" max="25" value="0">
-        <p class="small">Overall popularity of the Pokémon, independent of this card's price.</p>
-      </div>
-      <div class="score-card">
-        <label>Market value / 25</label>
-        <input type="number" id="eMarket" min="0" max="25" value="0">
-        <p class="small">Completed PSA 10 sales, 90-day median, longer-term trend and relative value.</p>
-      </div>
-      <div class="score-card">
-        <label>Collector demand / 20</label>
-        <input type="number" id="eDemand" min="0" max="20" value="0">
-        <p class="small">Sales frequency, liquidity and consistency of collector interest.</p>
-      </div>
-      <div class="score-card">
-        <label>Artwork quality / 20</label>
-        <input type="number" id="eArt" min="0" max="20" value="0">
-        <p class="small">Composition, creativity, colour, character representation and uniqueness.</p>
-      </div>
-      <div class="score-card">
-        <label>Rarity / significance / 10</label>
-        <input type="number" id="eRarity" min="0" max="10" value="0">
-        <p class="small">Rarity, set importance, chase status, era significance and population context.</p>
-      </div>
-    </div>
-    <label>Research notes and reasons for your scores</label>
-    <textarea id="eNotes" placeholder="Record sales evidence, artwork strengths, demand and anything that affects your judgement..."></textarea>
-    <button class="action" onclick="assessEnglish()">Calculate Eligibility</button>
-    <div id="eResult" class="result hidden"></div>
-    <button class="action" onclick="saveEnglish()">Save Assessment</button>
-  </div>
+<div class="panel">
+<h2>Score the Card</h2>
+<div class="score-grid">
+<div class="score-card">
+<label>Pokémon popularity / 25</label>
+<input type="number" id="ePopularity" min="0" max="25" value="0">
+<p class="small">Overall Pokémon popularity, independently of this card's price.</p>
+</div>
+<div class="score-card">
+<label>Market value / 25</label>
+<input type="number" id="eMarket" min="0" max="25" value="0">
+<p class="small">Completed PSA 10 sales, 90-day median and longer-term trend.</p>
+</div>
+<div class="score-card">
+<label>Collector demand / 20</label>
+<input type="number" id="eDemand" min="0" max="20" value="0">
+<p class="small">Sales frequency, liquidity and consistency of interest.</p>
+</div>
+<div class="score-card">
+<label>Artwork quality / 20</label>
+<input type="number" id="eArt" min="0" max="20" value="0">
+<p class="small">Composition, creativity, colour, character representation and uniqueness.</p>
+</div>
+<div class="score-card">
+<label>Rarity / significance / 10</label>
+<input type="number" id="eRarity" min="0" max="10" value="0">
+<p class="small">Rarity, set importance, chase status and historical significance.</p>
+</div>
+</div>
+<label>Research notes</label>
+<textarea id="eNotes" placeholder="Record sales evidence, artwork strengths, demand and reasons for your scores..."></textarea>
+<button class="action" onclick="assessEnglish()">Calculate Eligibility</button>
+<div id="eResult" class="result hidden"></div>
+<button class="action" onclick="saveEnglish()">Save Assessment</button>
+</div>
 </section>
 
-<!-- TRAINERS -->
-<section id="trainer" class="tab hidden">
-  <div class="panel">
-    <h2>Trainer Card Assessment</h2>
-    <p class="small">PSA 10 only. Trainer cards have a separate scoring approach. Ordinary playable Trainers do not qualify just because they are expensive.</p>
-    <div class="grid">
-      <div><label>Trainer / card name</label><input id="tName" placeholder="e.g. Lillie"></div>
-      <div><label>Card number</label><input id="tNumber" placeholder="Card number"></div>
-      <div><label>Set</label><input id="tSet" placeholder="Set name"></div>
-      <div><label>Rarity / type</label><input id="tType" placeholder="e.g. Special Illustration Rare"></div>
-    </div>
-    <label>Card format</label>
-    <select id="tFormat">
-      <option>Full Art</option><option>Special Illustration Rare</option>
-      <option>Alternate Art</option><option>Promo</option>
-      <option>Ordinary playable Trainer</option><option>Other</option>
-    </select>
-    <label>PSA 10 confirmed?</label>
-    <select id="tGrade"><option>Yes</option><option>No</option></select>
-  </div>
-
-  <div class="panel">
-    <h2>Generate Trainer Research Prompt</h2>
-    <button class="action" onclick="makePrompt('trainer')">Generate Trainer Research Prompt</button>
-    <textarea id="tPrompt" placeholder="Your research prompt will appear here..."></textarea>
-    <button class="action secondary" onclick="copyText('tPrompt')">Copy Prompt</button>
-  </div>
-
-  <div class="panel">
-    <h2>Trainer Score</h2>
-    <div class="score-grid">
-      <div class="score-card">
-        <label>Character popularity / 25</label>
-        <input type="number" id="tPopularity" min="0" max="25" value="0">
-        <p class="small">Popularity and recognition of the Trainer character.</p>
-      </div>
-      <div class="score-card">
-        <label>Market value / 25</label>
-        <input type="number" id="tMarket" min="0" max="25" value="0">
-        <p class="small">Completed PSA 10 sales and longer-term market position.</p>
-      </div>
-      <div class="score-card">
-        <label>Collector demand / 20</label>
-        <input type="number" id="tDemand" min="0" max="20" value="0">
-        <p class="small">Sales frequency, liquidity and sustained collector interest.</p>
-      </div>
-      <div class="score-card">
-        <label>Artwork quality / 20</label>
-        <input type="number" id="tArt" min="0" max="20" value="0">
-        <p class="small">Composition, character portrayal, colour and uniqueness.</p>
-      </div>
-      <div class="score-card">
-        <label>Rarity / significance / 10</label>
-        <input type="number" id="tRarity" min="0" max="10" value="0">
-        <p class="small">Rarity, historical importance and collector significance.</p>
-      </div>
-    </div>
-    <label>Research notes</label>
-    <textarea id="tNotes" placeholder="Record the evidence behind your scores..."></textarea>
-    <button class="action" onclick="assessTrainer()">Calculate Eligibility</button>
-    <div id="tResult" class="result hidden"></div>
-    <button class="action" onclick="saveTrainer()">Save Trainer Assessment</button>
-  </div>
-</section>
-
-<!-- JAPANESE -->
 <section id="japanese" class="tab hidden">
-  <div class="panel">
-    <h2>Japanese ACE 10 Collection</h2>
-    <p class="small">Artwork first. No numerical grail score and no investment threshold. The question is whether the card is exceptional enough to deserve a place in your collection.</p>
-    <div class="grid">
-      <div><label>Card name</label><input id="jName" placeholder="Pokémon / card name"></div>
-      <div><label>Card number</label><input id="jNumber" placeholder="Card number"></div>
-      <div><label>Set</label><input id="jSet" placeholder="Japanese set"></div>
-      <div><label>Rarity / type</label><input id="jType" placeholder="Rarity or card type"></div>
-    </div>
-    <label>Artwork quality</label>
-    <select id="jArt">
-      <option value="">Choose an assessment</option>
-      <option>Exceptional — masterpiece</option>
-      <option>Excellent — genuinely special</option>
-      <option>Very good — strong artwork</option>
-      <option>Good — enjoyable but not exceptional</option>
-      <option>Not for my collection</option>
-    </select>
-    <label>Print quality and presentation</label>
-    <select id="jPrint">
-      <option value="">Choose an assessment</option>
-      <option>Outstanding</option><option>Very good</option>
-      <option>Good</option><option>Average</option><option>Not suitable</option>
-    </select>
-    <label>Texture, colour and visual impact</label>
-    <textarea id="jVisual" placeholder="What makes the Japanese version visually special? Consider texture, colour, finish and presentation."></textarea>
-    <label>Personal enjoyment</label>
-    <select id="jEnjoy">
-      <option value="">Choose an assessment</option>
-      <option>One of my favourite cards</option>
-      <option>I really love it</option>
-      <option>I like it</option>
-      <option>Only mildly interested</option>
-    </select>
-    <label>Why does this card deserve a place?</label>
-    <textarea id="jNotes" placeholder="Describe the illustration and why you want this card in ACE 10."></textarea>
-    <button class="action" onclick="makePrompt('japanese')">Generate Japanese Research Prompt</button>
-    <textarea id="jPrompt" placeholder="Your research prompt will appear here..."></textarea>
-    <button class="action secondary" onclick="copyText('jPrompt')">Copy Prompt</button>
-    <button class="action" onclick="saveJapanese()">Save Japanese Card</button>
-  </div>
+<div class="panel">
+<h2>Japanese ACE 10 Collection</h2>
+<p class="small">Artwork first. No numerical grail score and no investment threshold. The card must be visually exceptional and something you genuinely want to own.</p>
+<div class="grid">
+<div><label>Card name</label><input id="jName" placeholder="Pokémon / card name"></div>
+<div><label>Card number</label><input id="jNumber" placeholder="Card number"></div>
+<div><label>Set</label><input id="jSet" placeholder="Japanese set"></div>
+<div><label>Rarity / type</label><input id="jType" placeholder="Rarity or card type"></div>
+</div>
+<label>Artwork quality</label>
+<select id="jArt">
+<option value="">Choose an assessment</option>
+<option>Exceptional — masterpiece</option>
+<option>Excellent — genuinely special</option>
+<option>Very good — strong artwork</option>
+<option>Good — enjoyable but not exceptional</option>
+<option>Not for my collection</option>
+</select>
+<label>Print quality and presentation</label>
+<select id="jPrint">
+<option value="">Choose an assessment</option>
+<option>Outstanding</option><option>Very good</option>
+<option>Good</option><option>Average</option><option>Not suitable</option>
+</select>
+<label>Texture, colour and visual impact</label>
+<textarea id="jVisual" placeholder="Describe texture, colour, finish and presentation..."></textarea>
+<label>Personal enjoyment</label>
+<select id="jEnjoy">
+<option value="">Choose an assessment</option>
+<option>One of my favourite cards</option>
+<option>I really love it</option>
+<option>I like it</option>
+<option>Only mildly interested</option>
+</select>
+<label>Why does this card deserve a place?</label>
+<textarea id="jNotes" placeholder="Describe the illustration and why you want this card in ACE 10."></textarea>
+<button class="action" onclick="makeJapanesePrompt()">Generate Japanese Research Prompt</button>
+<textarea id="jPrompt" placeholder="Your research prompt will appear here..."></textarea>
+<button class="action secondary" onclick="copyText('jPrompt')">Copy Prompt</button>
+<button class="action" onclick="saveJapanese()">Save Japanese Card</button>
+</div>
 </section>
 
-<!-- COLLECTION -->
 <section id="collection" class="tab hidden">
-  <div class="panel">
-    <h2>My Collection Tracker</h2>
-    <p class="small">Keep approved cards, cards you are considering, rejected cards and cards already owned in one place.</p>
-    <div class="grid">
-      <div><label>Filter by collection</label>
-        <select id="filterMode" onchange="renderCollection()">
-          <option value="all">All collections</option>
-          <option value="english">English PSA 10</option>
-          <option value="trainer">Trainer Cards</option>
-          <option value="japanese">Japanese ACE 10</option>
-        </select>
-      </div>
-      <div><label>Filter by status</label>
-        <select id="filterStatus" onchange="renderCollection()">
-          <option value="all">All statuses</option>
-          <option>Approved</option><option>Pending</option>
-          <option>Owned</option><option>Rejected</option>
-        </select>
-      </div>
-    </div>
-    <div id="collectionList"></div>
-  </div>
+<div class="panel">
+<h2>My Collection Tracker</h2>
+<p class="small">Track approved cards, cards under consideration, owned cards and rejected cards.</p>
+<div class="grid">
+<div><label>Collection</label>
+<select id="filterMode" onchange="renderCollection()">
+<option value="all">All collections</option>
+<option value="english">English PSA 10</option>
+<option value="japanese">Japanese ACE 10</option>
+</select></div>
+<div><label>Status</label>
+<select id="filterStatus" onchange="renderCollection()">
+<option value="all">All statuses</option>
+<option>Approved</option><option>Pending</option><option>Owned</option><option>Rejected</option>
+</select></div>
+</div>
+<div id="collectionList"></div>
+</div>
 </section>
 
-<!-- LEADERBOARD -->
 <section id="leaderboard" class="tab hidden">
-  <div class="panel">
-    <h2>English PSA 10 Leaderboard</h2>
-    <p class="small">Ranked by your saved English Pokémon grail scores. Trainer cards are tracked separately.</p>
-    <div id="leaderboardList"></div>
-  </div>
+<div class="panel">
+<h2>English PSA 10 Leaderboard</h2>
+<p class="small">Your saved English Pokémon cards ranked by score.</p>
+<div id="leaderboardList"></div>
+</div>
 </section>
 
-<footer>
-  Your assessments are stored in this browser on this device. They are not automatically synced between devices.
-</footer>
+<footer>Assessments are saved in this browser on this device. They do not automatically sync between devices.</footer>
 </main>
 
 <script>
-const KEY = "grailResearcherV2";
-let cards = [];
+const KEY="grailResearcherV2";
+let cards=[];
 
-function loadCards() {
-  try {
-    cards = JSON.parse(localStorage.getItem(KEY) || "[]");
-  } catch(e) { cards = []; }
+function loadCards(){
+ try{cards=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){cards=[]}
+ try{
+  const old=JSON.parse(localStorage.getItem("grails")||"[]");
+  old.forEach((c,i)=>{
+   if(c.name&&!cards.some(x=>x.legacyId===i&&x.name===c.name)){
+    cards.push({id:"legacy-"+i,legacyId:i,mode:"english",name:c.name,set:c.set||"",number:"",type:c.type||"",chase:c.chase||"",score:Number(c.total||0),scores:c.s||{},status:"Pending",notes:"Imported from previous website."});
+   }
+  });
+ }catch(e){}
+ // Remove old Trainer entries from the displayed collection.
+ cards=cards.filter(c=>c.mode!=="trainer");
+ saveAll();
+}
+function saveAll(){localStorage.setItem(KEY,JSON.stringify(cards))}
+function val(id){return document.getElementById(id).value.trim()}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showTab(id){
+ document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+ if(id==="collection")renderCollection();
+ if(id==="leaderboard")renderLeaderboard();
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 
-  // Bring across assessments saved by the previous version of the website.
-  try {
-    const old = JSON.parse(localStorage.getItem("grails") || "[]");
-    old.forEach((c, i) => {
-      const exists = cards.some(x => x.legacyId === i && x.name === c.name);
-      if (!exists && c.name) {
-        cards.push({
-          id: "legacy-" + i,
-          legacyId: i,
-          mode: "english",
-          name: c.name,
-          set: c.set || "",
-          number: "",
-          type: c.type || "",
-          chase: c.chase || "",
-          score: Number(c.total || 0),
-          scores: c.s || {},
-          status: "Pending",
-          notes: "Imported from your previous website."
-        });
-      }
-    });
-  } catch(e) {}
-  saveAll();
+function scoreValue(id,max){
+ let n=Number(document.getElementById(id).value);
+ if(!Number.isFinite(n))n=0;
+ n=Math.max(0,Math.min(max,n));
+ document.getElementById(id).value=n;
+ return n;
 }
-function saveAll() {
-  localStorage.setItem(KEY, JSON.stringify(cards));
+function getScores(){
+ return {
+  popularity:scoreValue("ePopularity",25),
+  market:scoreValue("eMarket",25),
+  demand:scoreValue("eDemand",20),
+  art:scoreValue("eArt",20),
+  rarity:scoreValue("eRarity",10)
+ };
 }
-function val(id) {
-  return document.getElementById(id).value.trim();
-}
-function safe(s) {
-  return String(s ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-function showTab(id) {
-  document.querySelectorAll(".tab").forEach(x => x.classList.add("hidden"));
-  document.getElementById(id).classList.remove("hidden");
-  document.querySelectorAll("#tabs button").forEach(b =>
-    b.classList.toggle("active", b.dataset.tab === id)
-  );
-  if(id === "collection") renderCollection();
-  if(id === "leaderboard") renderLeaderboard();
-}
-document.querySelectorAll("#tabs button").forEach(b =>
-  b.addEventListener("click", () => showTab(b.dataset.tab))
-);
+function totalScore(s){return Object.values(s).reduce((a,b)=>a+Number(b||0),0)}
 
-function scoreValue(id, max) {
-  let n = Number(document.getElementById(id).value);
-  if(!Number.isFinite(n)) n = 0;
-  n = Math.max(0, Math.min(max, n));
-  document.getElementById(id).value = n;
-  return n;
+function chaseResult(position){
+ if(position==="")return "Chase position not yet researched.";
+ const p=Number(position);
+ if(p>=1&&p<=3)return "Passes the top-three chase-position test.";
+ return "Outside the top three chase positions — needs the lower-ranked card exception.";
 }
-function getEnglishScores() {
-  return {
-    popularity:scoreValue("ePopularity",25),
-    market:scoreValue("eMarket",25),
-    demand:scoreValue("eDemand",20),
-    art:scoreValue("eArt",20),
-    rarity:scoreValue("eRarity",10)
-  };
+
+function englishVerdict(s,grade,position){
+ const total=totalScore(s);
+ if(grade!=="Yes")return "Not eligible — PSA 10 is required.";
+ const topThree=position!==""&&Number(position)<=3;
+ const scoreEligible=total>=80 ||
+  (total>=75&&s.art>=12&&s.demand>=12) ||
+  (total>=70&&total<=74&&s.art>=18&&s.demand>=12);
+
+ if(topThree&&total>=75&&s.art>=12&&s.demand>=12)
+  return "Qualifies — top-three chase card and meets the score requirements.";
+ if(topThree&&total>=70&&total<=74&&s.art>=18&&s.demand>=12)
+  return "Qualifies — top-three chase card with exceptional artwork.";
+ if(!topThree&&scoreEligible)
+  return "Qualifies through the lower-ranked chase exception — strong enough score and artwork.";
+ if(!topThree)
+  return "Does not qualify — outside the top three and does not meet the exception requirements.";
+ return "Does not currently meet the grail score requirements.";
 }
-function getTrainerScores() {
-  return {
-    popularity:scoreValue("tPopularity",25),
-    market:scoreValue("tMarket",25),
-    demand:scoreValue("tDemand",20),
-    art:scoreValue("tArt",20),
-    rarity:scoreValue("tRarity",10)
-  };
+
+function assessEnglish(){
+ const s=getScores(),total=totalScore(s);
+ const position=val("eChase");
+ const verdict=englishVerdict(s,val("eGrade"),position);
+ const box=document.getElementById("eResult");
+ box.classList.remove("hidden");
+ box.innerHTML=`<div class="big-score">${total}/100</div>
+ <p><strong>${safe(verdict)}</strong></p>
+ <p>${safe(chaseResult(position))}</p>
+ <p class="small">Chase position is a separate test from the score. A card outside the top three must meet the applicable score and artwork exception.</p>`;
+ return{s,total,verdict};
 }
-function totalScore(s) {
-  return Object.values(s).reduce((a,b) => a + Number(b || 0),0);
-}
-function englishVerdict(s, grade) {
-  const total = totalScore(s);
-  if(grade !== "Yes") return "Not eligible — PSA 10 is required.";
-  if(total >= 80) return "Strong grail candidate.";
-  if(total >= 75 && s.art >= 12 && s.demand >= 12)
-    return "Potential grail — meets the 75–79 criteria.";
-  if(total >= 70 && total <= 74 && s.art >= 18 && s.demand >= 12)
-    return "Exceptional artwork exception — qualifies narrowly.";
-  return "Does not currently meet the grail criteria.";
-}
-function trainerVerdict(s, grade, format) {
-  const total = totalScore(s);
-  if(grade !== "Yes") return "Not eligible — PSA 10 is required.";
-  if(format === "Ordinary playable Trainer")
-    return "Normally exclude — ordinary playable Trainers do not qualify just because they are expensive.";
-  if(total >= 75 && s.art >= 12 && s.demand >= 12)
-    return "Trainer grail candidate — meets the 75-point minimum and artwork and demand requirements.";
-  return "Does not meet the Trainer grail criteria.";
-}
-function assessEnglish() {
-  const s = getEnglishScores();
-  const total = totalScore(s);
-  const verdict = englishVerdict(s,val("eGrade"));
-  const box = document.getElementById("eResult");
-  box.classList.remove("hidden");
-  box.innerHTML = `<div class="big-score">${total}/100</div>
-    <p><strong>${safe(verdict)}</strong></p>
-    <p class="small">Eligibility is separate from whether the card is worth buying at today's price.</p>`;
-  return {s,total,verdict};
-}
-function assessTrainer() {
-  const s = getTrainerScores();
-  const total = totalScore(s);
-  const verdict = trainerVerdict(s,val("tGrade"),val("tFormat"));
-  const box = document.getElementById("tResult");
-  box.classList.remove("hidden");
-  box.innerHTML = `<div class="big-score">${total}/100</div>
-    <p><strong>${safe(verdict)}</strong></p>`;
-  return {s,total,verdict};
-}
-function makePrompt(mode) {
-  let prompt = "";
-  if(mode === "english") {
-    prompt = `Research this English Pokémon card as a potential PSA 10 grail.
+
+function makePrompt(){
+ const p=`Research this English Pokémon card as a potential PSA 10 grail.
 
 CARD
 Name: ${val("eName")}
 Card number: ${val("eNumber")}
 Set: ${val("eSet")}
 Type: ${val("eType")}
-Approximate chase position: ${val("eChase") || "Unknown"}
 Target grade: PSA 10
 
 MY COLLECTION FRAMEWORK
 Score out of 100:
-- Pokémon popularity: 25
-- Market value: 25
-- Collector demand: 20
-- Artwork quality: 20
-- Rarity/significance: 10
+Pokémon popularity 25
+Market value 25
+Collector demand 20
+Artwork quality 20
+Rarity/significance 10
 
-Eligibility:
-- 80–100: Strong grail candidate.
-- 75–79: Potential grail, only if artwork is at least 12/20 and demand at least 12/20.
-- 70–74: Artwork exception, only if artwork is at least 18/20 and demand at least 12/20.
-- Below 70: Normally exclude.
-Chase rank is guidance, not a strict cutoff. Do not automatically exclude a card because it is fourth, fifth or lower in its set.
-Avoid filler cards. Quality over quantity.
+CHASE POSITION TEST
+Identify the set's leading chase cards and establish this card's approximate position.
+The standard target is 1st, 2nd or 3rd chase.
+Cards ranked 4th or lower are outside the standard top-three test, but must still be considered if their overall score and artwork are exceptional.
+Do not automatically exclude a card based on chase rank alone.
+
+SCORE ELIGIBILITY
+80–100: Strong grail candidate.
+75–79: Potential grail, artwork at least 12/20 and demand at least 12/20.
+70–74: Exceptional artwork exception, artwork at least 18/20 and demand at least 12/20.
+Below 70: Normally exclude.
 
 RESEARCH REQUIRED
-1. Confirm the exact card identity, set and rarity.
-2. Identify the set's leading chase cards and give a reasoned approximate chase position.
-3. Research recent completed PSA 10 sales, ideally a 90-day median, sales frequency and 6–12 month trend.
-4. Distinguish sold prices from asking prices. State currency, dates and sources. If data is unavailable, say so.
-5. Assess PSA 10 population and grading context where reliable data exists.
-6. Assess the Pokémon's overall popularity separately from this card's market price.
-7. Evaluate artwork: composition, creativity/story, colour, character representation and uniqueness.
-8. Score all five categories separately, explain each score and calculate the total.
-9. Apply the eligibility rules exactly. Do not inflate scores to make a card qualify.
-10. Give a separate purchase assessment: whether the current asking price is sensible, what recent sold prices suggest, and what price would be attractive. Do not confuse grail eligibility with buying value.
+1. Confirm exact card identity, number, set and rarity.
+2. Rank the set's leading chase cards and explain this card's position.
+3. Research completed PSA 10 sales, 90-day median if possible, sales frequency and 6–12 month trend.
+4. Separate sold prices from asking prices and state dates, currency and sources.
+5. Research PSA 10 population and grading context where reliable.
+6. Score Pokémon popularity separately from card price.
+7. Evaluate composition, creativity, colour, character representation and uniqueness.
+8. Score each category and explain the score.
+9. Apply both the top-three chase test and score eligibility rules.
+10. Give a separate purchase assessment based on recent completed sales and a sensible buying price.
 
-Use evidence, not hype. Flag uncertainty and conflicting data. Finish with a clear include, borderline or exclude recommendation.`;
-  } else if(mode === "trainer") {
-    prompt = `Research this Pokémon Trainer card as a potential PSA 10 collection grail.
-
-CARD
-Name: ${val("tName")}
-Card number: ${val("tNumber")}
-Set: ${val("tSet")}
-Rarity/type: ${val("tType")}
-Format: ${val("tFormat")}
-Target grade: PSA 10
-
-TRAINER SCORING
-- Character popularity: 25
-- Market value: 25
-- Collector demand: 20
-- Artwork quality: 20
-- Rarity/significance: 10
-
-Minimum eligibility: 75/100, artwork at least 12/20 and demand at least 12/20.
-Ordinary playable Trainer cards do not qualify merely because they are expensive. Prefer Full Art, Alternate Art, Special Illustration Rare or historically significant promos. Assess reprints separately.
-
-Research the exact card, recent completed PSA 10 sales, 90-day median if available, sales frequency, 6–12 month trend, PSA population and rarity context. Separate asking prices from completed sales. Assess character popularity independently of card price. Explain each score, apply the eligibility rules and give a separate purchase-price assessment. Be cautious where reliable data is missing.`;
-  } else {
-    prompt = `Help me assess this Japanese Pokémon card for my ACE 10 collection.
+Be evidence-led, avoid hype and state uncertainty. Finish with a clear include, borderline or exclude recommendation.`;
+ document.getElementById("ePrompt").value=p;
+}
+function makeJapanesePrompt(){
+ const p=`Assess this Japanese Pokémon card for my ACE 10 collection.
 
 CARD
 Name: ${val("jName")}
-Card number: ${val("jNumber")}
+Number: ${val("jNumber")}
 Set: ${val("jSet")}
 Type: ${val("jType")}
 
-MY COLLECTION PHILOSOPHY
-This collection is artwork-first. I want beautiful illustrations and visually exceptional cards. Japanese print quality, texture, colour and presentation matter. Investment potential is secondary. There is no numerical grail score and no price-based eligibility threshold.
+My philosophy is artwork first. I want beautiful illustrations and exceptional visual presentation. Japanese print quality, texture and colour matter. Investment potential is secondary. There is no numerical grail score.
 
-My initial thoughts:
+My thoughts:
 Artwork: ${val("jArt")}
 Print quality: ${val("jPrint")}
-Texture, colour and visual impact: ${val("jVisual")}
+Texture and colour: ${val("jVisual")}
 Personal enjoyment: ${val("jEnjoy")}
 Why I like it: ${val("jNotes")}
 
-Please confirm the exact card and Japanese version. Discuss the illustration, artist if known, texture, finish, colour and presentation. Compare the Japanese printing with other versions where useful. Explain whether the card has genuinely exceptional artwork and whether ACE 10 is a suitable target. Mention market context only as secondary information. Do not invent a numerical score or recommend the card solely because it may rise in value.`;
-  }
-  const id = mode === "english" ? "ePrompt" : mode === "trainer" ? "tPrompt" : "jPrompt";
-  document.getElementById(id).value = prompt;
+Confirm the exact card and Japanese version. Discuss illustration, artist, texture, finish, colour and presentation. Compare versions where useful. Decide whether the artwork is genuinely exceptional and whether ACE 10 is a suitable target. Do not invent a numerical score.`;
+ document.getElementById("jPrompt").value=p;
 }
-function copyText(id) {
-  const el = document.getElementById(id);
-  el.select();
-  el.setSelectionRange(0,el.value.length);
-  if(navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(el.value).then(() => alert("Copied!")).catch(() => {
-      document.execCommand("copy"); alert("Copied!");
-    });
-  } else {
-    document.execCommand("copy"); alert("Copied!");
-  }
+function copyText(id){
+ const el=document.getElementById(id);
+ el.select();el.setSelectionRange(0,el.value.length);
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(el.value).then(()=>alert("Copied!")).catch(()=>{document.execCommand("copy");alert("Copied!");});
+ }else{document.execCommand("copy");alert("Copied!")}
 }
-function addCard(card) {
-  card.id = "card-" + Date.now() + "-" + Math.random().toString(16).slice(2);
-  card.status = card.status || "Pending";
-  card.created = new Date().toISOString();
-  cards.push(card);
-  saveAll();
-  alert("Card saved to your collection tracker.");
+function addCard(card){
+ card.id="card-"+Date.now()+"-"+Math.random().toString(16).slice(2);
+ card.status="Pending";card.created=new Date().toISOString();
+ cards.push(card);saveAll();alert("Card saved to your collection tracker.");
 }
-function saveEnglish() {
-  const result = assessEnglish();
-  addCard({
-    mode:"english",name:val("eName"),number:val("eNumber"),
-    set:val("eSet"),type:val("eType"),chase:val("eChase"),
-    grade:val("eGrade"),score:result.total,scores:result.s,
-    verdict:result.verdict,notes:val("eNotes")
-  });
+function saveEnglish(){
+ const r=assessEnglish();
+ addCard({mode:"english",name:val("eName"),number:val("eNumber"),set:val("eSet"),type:val("eType"),chase:val("eChase"),grade:val("eGrade"),score:r.total,scores:r.s,verdict:r.verdict,notes:val("eNotes")});
 }
-function saveTrainer() {
-  const result = assessTrainer();
-  addCard({
-    mode:"trainer",name:val("tName"),number:val("tNumber"),
-    set:val("tSet"),type:val("tType"),format:val("tFormat"),
-    grade:val("tGrade"),score:result.total,scores:result.s,
-    verdict:result.verdict,notes:val("tNotes")
-  });
+function saveJapanese(){
+ if(!val("jName")){alert("Please enter a card name first.");return}
+ addCard({mode:"japanese",name:val("jName"),number:val("jNumber"),set:val("jSet"),type:val("jType"),art:val("jArt"),print:val("jPrint"),visual:val("jVisual"),enjoyment:val("jEnjoy"),notes:val("jNotes"),verdict:"Artwork-first ACE 10 assessment"});
 }
-function saveJapanese() {
-  if(!val("jName")) { alert("Please enter a card name first."); return; }
-  addCard({
-    mode:"japanese",name:val("jName"),number:val("jNumber"),
-    set:val("jSet"),type:val("jType"),art:val("jArt"),
-    print:val("jPrint"),visual:val("jVisual"),
-    enjoyment:val("jEnjoy"),notes:val("jNotes"),
-    verdict:"Artwork-first ACE 10 assessment"
-  });
+function renderCollection(){
+ const mode=val("filterMode"),status=val("filterStatus");
+ const list=cards.filter(c=>(mode==="all"||c.mode===mode)&&(status==="all"||c.status===status));
+ const root=document.getElementById("collectionList");
+ if(!list.length){root.innerHTML='<p class="muted">No cards match this filter yet.</p>';return}
+ root.innerHTML=list.map(c=>`
+ <div class="card-item">
+ <div class="card-top"><div><strong>${safe(c.name)}</strong>
+ <div class="small">${safe(c.set||"")} ${c.number?"· "+safe(c.number):""}</div>
+ <span class="pill">${c.mode==="japanese"?"Japanese ACE 10":"English PSA 10"}</span></div>
+ <div>${c.mode!=="japanese"?`<strong>${Number(c.score||0)}/100</strong>`:'<span class="pill">Artwork-first</span>'}</div></div>
+ <p class="small">${safe(c.verdict||"")}</p>
+ ${c.notes?`<p class="small">${safe(c.notes)}</p>`:""}
+ ${c.mode==="english"?`<p class="small">Chase position: ${safe(c.chase||"Not researched")}</p>`:""}
+ ${c.mode==="japanese"?`<p class="small">Artwork: ${safe(c.art||"Not assessed")} · Print: ${safe(c.print||"Not assessed")}</p>`:""}
+ <label>Status</label>
+ <select onchange="changeStatus('${c.id}',this.value)">${["Pending","Approved","Owned","Rejected"].map(s=>`<option ${s===c.status?"selected":""}>${s}</option>`).join("")}</select>
+ <button class="action secondary" onclick="editCard('${c.id}')">Edit details</button>
+ <button class="action danger" onclick="deleteCard('${c.id}')">Delete</button>
+ </div>`).join("");
 }
-function statusOptions(current) {
-  return ["Pending","Approved","Owned","Rejected"].map(s =>
-    `<option ${s === current ? "selected" : ""}>${s}</option>`
-  ).join("");
+function changeStatus(id,status){const c=cards.find(x=>x.id===id);if(c){c.status=status;saveAll();renderCollection()}}
+function deleteCard(id){if(!confirm("Delete this card?"))return;cards=cards.filter(c=>c.id!==id);saveAll();renderCollection();renderLeaderboard()}
+function editCard(id){
+ const c=cards.find(x=>x.id===id);if(!c)return;
+ const name=prompt("Card name:",c.name||"");if(name===null)return;
+ const set=prompt("Set:",c.set||"");if(set===null)return;
+ const notes=prompt("Notes:",c.notes||"");if(notes===null)return;
+ c.name=name;c.set=set;c.notes=notes;saveAll();renderCollection();renderLeaderboard();
 }
-function renderCollection() {
-  const mode = val("filterMode");
-  const status = val("filterStatus");
-  const list = cards.filter(c =>
-    (mode === "all" || c.mode === mode) &&
-    (status === "all" || c.status === status)
-  );
-  const root = document.getElementById("collectionList");
-  if(!list.length) {
-    root.innerHTML = `<p class="muted">No cards match this filter yet. Save an assessment to add your first card.</p>`;
-    return;
-  }
-  root.innerHTML = list.map(c => `
-    <div class="card-item">
-      <div class="card-top">
-        <div>
-          <strong>${safe(c.name)}</strong>
-          <div class="small">${safe(c.set || "")} ${c.number ? "· " + safe(c.number) : ""}</div>
-          <span class="pill">${c.mode === "japanese" ? "Japanese ACE 10" : c.mode === "trainer" ? "Trainer PSA 10" : "English PSA 10"}</span>
-        </div>
-        <div>${c.mode !== "japanese" ? `<strong>${Number(c.score || 0)}/100</strong>` : `<span class="pill">Artwork-first</span>`}</div>
-      </div>
-      <p class="small">${safe(c.verdict || "")}</p>
-      ${c.notes ? `<p class="small">${safe(c.notes)}</p>` : ""}
-      ${c.mode === "japanese" ? `<p class="small">Artwork: ${safe(c.art || "Not assessed")} · Print: ${safe(c.print || "Not assessed")} · Enjoyment: ${safe(c.enjoyment || "Not assessed")}</p>` : ""}
-      <label>Status</label>
-      <select onchange="changeStatus('${c.id}',this.value)">${statusOptions(c.status)}</select>
-      <button class="action secondary" onclick="editCard('${c.id}')">Edit details</button>
-      <button class="action danger" onclick="deleteCard('${c.id}')">Delete</button>
-    </div>
-  `).join("");
+function renderLeaderboard(){
+ const list=cards.filter(c=>c.mode==="english").sort((a,b)=>Number(b.score||0)-Number(a.score||0));
+ const root=document.getElementById("leaderboardList");
+ if(!list.length){root.innerHTML='<p class="muted">Save English assessments to build your leaderboard.</p>';return}
+ root.innerHTML=list.map((c,i)=>`
+ <div class="card-item"><div class="card-top"><strong>${i+1}. ${safe(c.name)}</strong><span class="big-score">${Number(c.score||0)}/100</span></div>
+ <p class="small">${safe(c.set||"")} · Chase position: ${safe(c.chase||"Not researched")}</p>
+ <p class="small">${safe(c.verdict||"")}</p><span class="pill">${safe(c.status||"Pending")}</span></div>`).join("");
 }
-function changeStatus(id,status) {
-  const c = cards.find(x => x.id === id);
-  if(c) { c.status = status; saveAll(); renderCollection(); }
-}
-function deleteCard(id) {
-  if(!confirm("Delete this card from your tracker?")) return;
-  cards = cards.filter(c => c.id !== id);
-  saveAll(); renderCollection(); renderLeaderboard();
-}
-function editCard(id) {
-  const c = cards.find(x => x.id === id);
-  if(!c) return;
-  const name = prompt("Card name:",c.name || "");
-  if(name === null) return;
-  const set = prompt("Set:",c.set || "");
-  if(set === null) return;
-  const notes = prompt("Notes:",c.notes || "");
-  if(notes === null) return;
-  c.name = name; c.set = set; c.notes = notes;
-  saveAll(); renderCollection(); renderLeaderboard();
-}
-function renderLeaderboard() {
-  const list = cards.filter(c => c.mode === "english" && Number.isFinite(Number(c.score)))
-    .sort((a,b) => Number(b.score) - Number(a.score));
-  const root = document.getElementById("leaderboardList");
-  if(!list.length) {
-    root.innerHTML = `<p class="muted">Your English PSA 10 leaderboard will appear here when you save assessments.</p>`;
-    return;
-  }
-  root.innerHTML = list.map((c,i) => `
-    <div class="card-item">
-      <div class="card-top">
-        <strong>${i+1}. ${safe(c.name)}</strong>
-        <span class="big-score">${Number(c.score)}/100</span>
-      </div>
-      <p class="small">${safe(c.set || "")} · ${safe(c.verdict || "")}</p>
-      <span class="pill">${safe(c.status || "Pending")}</span>
-    </div>
-  `).join("");
-}
-loadCards();
-renderCollection();
-renderLeaderboard();
+loadCards();renderCollection();renderLeaderboard();
 </script>
 </body>
 </html>
-
-
