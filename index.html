@@ -59,7 +59,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 <section id="english" class="tab">
 <div class="panel">
 <h2>English Pokémon Grail Assessment</h2>
-<p class="small">PSA 10 only. The number one chase card from each modern set is the primary target. Number two and three may qualify as exceptions under stricter score and demand requirements. Cards ranked fourth or lower are normally excluded, regardless of score. Purchase price is assessed separately from grail eligibility.</p>
+<p class="small">PSA 10 only. The number one chase card from each modern set is the primary target. Number two, three and lower-ranked cards may qualify as exceptions if they meet their minimum score and demand requirements. Purchase price is assessed separately from grail eligibility.</p>
 <div class="grid">
 <div><label>Card name</label><input id="eName" placeholder="e.g. Celebi V"></div>
 <div><label>Card number</label><input id="eNumber" placeholder="e.g. 245/264"></div>
@@ -221,9 +221,9 @@ function chaseResult(position){
  if(position==="")return "Chase position not yet researched.";
  const p=Number(position);
  if(p===1)return "Number one chase — primary collection target.";
- if(p===2)return "Number two chase — exception candidate; requires 80+ overall and at least 14/20 collector demand.";
- if(p===3)return "Number three chase — stricter exception; requires 90+ overall and at least 16/20 collector demand.";
- return "Number four or lower — normally excluded, regardless of score or artwork.";
+ if(p===2)return "Number two chase — exception candidate; requires at least 70/100 overall and 14/20 collector demand.";
+ if(p===3)return "Number three chase — exception candidate; requires at least 75/100 overall and 16/20 collector demand.";
+ return "Number four or lower — exceptional case only; requires at least 78/100, convincing collector demand and a strong justification.";
 }
 
 function englishVerdict(s,grade,position){
@@ -239,14 +239,15 @@ function englishVerdict(s,grade,position){
   return "Primary chase target, but the overall score is weak. Reconsider whether it deserves a place in the collection.";
  }
  if(p===2){
-  if(total>=80&&s.demand>=14)return "Qualifies as a number two chase exception — meets the 80+ score and 14/20 demand requirements.";
-  return "Does not qualify — number two exceptions require at least 80/100 overall and 14/20 collector demand.";
+  if(total>=70&&s.demand>=14)return "Qualifies as a number two chase exception — meets the 70+ score and 14/20 demand requirements.";
+  return "Does not qualify — number two exceptions require at least 70/100 overall and 14/20 collector demand.";
  }
  if(p===3){
-  if(total>=90&&s.demand>=16)return "Qualifies as a number three chase exception — meets the 90+ score and 16/20 demand requirements.";
-  return "Does not qualify — number three exceptions require at least 90/100 overall and 16/20 collector demand.";
+  if(total>=75&&s.demand>=16)return "Qualifies as a number three chase exception — meets the 75+ score and 16/20 demand requirements.";
+  return "Does not qualify — number three exceptions require at least 75/100 overall and 16/20 collector demand.";
  }
- return "Normally excluded — number four or lower cannot qualify through a high score or exceptional artwork.";
+ if(total>=78)return "Potentially qualifies as a number four-or-lower exception — 78+ score achieved. Confirm convincing collector demand and a strong reason to include it.";
+ return "Does not qualify — number four or lower requires at least 78/100, convincing collector demand and a strong justification.";
 }
 
 function assessEnglish(){
@@ -285,8 +286,7 @@ MY COLLECTION PHILOSOPHY
 My English collection is grail-led. I prioritise value, collectability, desirability, long-term collector demand and the leading chase cards from modern Pokémon sets.
 
 The number one chase card from each modern set is my primary target.
-Number two and number three can be considered as exceptions under stricter requirements.
-Number four or lower is normally excluded, regardless of score or artwork.
+Number two, three and lower-ranked cards can be considered as exceptions under the requirements below.
 
 100-POINT SCORING SYSTEM
 Pokémon popularity: 25 points
@@ -306,13 +306,13 @@ Below 70: Weak grail candidate
 CHASE-POSITION ELIGIBILITY
 Number 1: Primary target. The score measures how strong the grail is. Do not automatically reject the number one chase because of a low score, but clearly explain weaknesses in demand, value or quality.
 
-Number 2: Exception only. Requires at least 80/100 overall AND at least 14/20 collector demand.
+Number 2: Exception only. Requires at least 70/100 overall AND at least 14/20 collector demand.
 
-Number 3: Stricter exception only. Requires at least 90/100 overall AND at least 16/20 collector demand.
+Number 3: Exception only. Requires at least 75/100 overall AND at least 16/20 collector demand.
 
-Number 4 or lower: Normally excluded regardless of score, artwork or market value. A high score must never override this rule.
+Number 4 or lower: Exceptional cases may qualify with at least 78/100, convincing collector demand and a strong justification. A high score alone does not guarantee eligibility.
 
-IMPORTANT: There are no special artwork-based exceptions for scores of 70–79. The number two and number three requirements above are the only chase-position exceptions.
+IMPORTANT: There are no special artwork-based exceptions for scores of 70–79. The chase-position requirements above must be applied exactly.
 
 RESEARCH REQUIRED
 1. Confirm exact card identity, card number, set, rarity and English version.
@@ -327,8 +327,8 @@ RESEARCH REQUIRED
 10. Score all five categories separately and explain every score.
 11. Keep Pokémon popularity separate from the market value of this particular card.
 12. Assess artwork quality, composition, creativity, colour, character representation and uniqueness.
-13. Apply the chase-position rules exactly. A high score cannot make a number four or lower eligible.
-14. Give a clear final verdict: primary target, eligible number two exception, eligible number three exception, borderline quality, or excluded.
+13. Apply the chase-position rules exactly: #2 requires 70+ and 14/20 demand; #3 requires 75+ and 16/20 demand; #4 or lower requires 78+ plus convincing collector demand and a strong justification.
+14. Give a clear final verdict: primary target, eligible number two exception, eligible number three exception, eligible lower-ranked exception, borderline quality, or excluded.
 
 PURCHASE PRICE — A SEPARATE DECISION
 After deciding eligibility, assess whether buying the card at its current market price makes sense.
